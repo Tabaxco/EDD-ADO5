@@ -46,7 +46,7 @@ public class ListaDinamica {
     private void insereMeio(String valor, int pos) {
         Node aux = this.inicio;
 
-        for(int i = 1; i > pos; i++) {
+        for(int i = 1; i < pos; i++) {
             aux = aux.getProximo();
         }
 
@@ -154,6 +154,10 @@ public class ListaDinamica {
             arvore.inserir(aux.getValor());
             aux = aux.getProximo();
         }
+    }
+
+    public void limpar() {
+        this.inicio = null;
     }
 
 }

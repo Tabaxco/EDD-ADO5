@@ -4,6 +4,7 @@ import listadinamica.ListaDinamica;
 
 public class ArvoreBinaria {
     private No raiz;
+    private int posAtual = 0;
 
     private boolean arvoreVazia() {
         return (this.raiz == null);
@@ -28,14 +29,14 @@ public class ArvoreBinaria {
         No tempNo = null;
         while (auxNo != null) {
             tempNo = auxNo;
-            if (auxNo.getValor().compareToIgnoreCase(valor) > 0) {
+            if (auxNo.getValor().compareToIgnoreCase(valor) < 0) {
                 auxNo = auxNo.getDireita();
             } else {
                 auxNo = auxNo.getEsquerda();
             }
         }
 
-        if(tempNo.getValor().compareToIgnoreCase(valor) > 0) {
+        if(tempNo.getValor().compareToIgnoreCase(valor) < 0) {
             tempNo.setDireita(novoNo);
         } else {
             tempNo.setEsquerda(novoNo);
@@ -43,16 +44,17 @@ public class ArvoreBinaria {
         return true;
     }
 
-    private void incurso(No aux, ListaDinamica listaDinamica, int pos) {
-        if(aux.getEsquerda() != null) incurso(aux.getEsquerda(), listaDinamica, pos+1);
-        listaDinamica.deletar(pos);
-        listaDinamica.insere(aux.getValor(), pos);
-        if (aux.getDireita() != null) incurso(aux.getDireita(), listaDinamica, pos+1);
+    private void incurso(No aux, ListaDinamica listaDinamica) {
+        if(aux.getEsquerda() != null) incurso(aux.getEsquerda(), listaDinamica);
+        listaDinamica.insere(aux.getValor(), posAtual);
+        posAtual++;
+        if (aux.getDireita() != null) incurso(aux.getDireita(), listaDinamica);
     }
 
     public void ordenar(ListaDinamica listaDinamica) {
         System.out.println("Incurso: ");
-        incurso(this.raiz, listaDinamica, 0);
+        listaDinamica.limpar();
+        incurso(this.raiz, listaDinamica);
         System.out.println("");
     }
 }
